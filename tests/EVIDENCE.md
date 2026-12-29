@@ -33,7 +33,7 @@ each (CAU-1648).
 | 3 | Take a work item as far as asked — explain changes nothing, implement goes through to a PR | `tests/process-workitem/` — `explain-readonly`, `plan-stops`, `implement-to-pr` | `tests/process-depth/test_depth.py` | — |
 | 4 | Create or update a board item — right board, approval before the write | `tests/workitem-write/` — `planted-violation`; `tests/context-resolution/` for the right board | `tests/board-path/test_one_path.py` | — |
 | 5 | Work in a repo anchored to a shared team repo | `tests/setup-awow/` — `connect-repo`, `join-anchored`; `tests/context-resolution/` — `anchored-repo` (the anchor resolved at runtime, the board read from it) | `tests/hooks/test_session_start.py` | — |
-| 6 | Workflows: meeting notes → proposed board items | `tests/process-transcript/` — `plan-gate`, `stale-move` | — | G1 |
+| 6 | Workflows: meeting notes → proposed board items | `tests/process-transcript/` — `plan-gate`, `stale-move`, `docx-notes`, `stale-sidecar` | — | G1 |
 
 ## Every command and skill
 
@@ -50,6 +50,7 @@ Risk is `high` (writes to a board, changes files or deletes), `low` (reads or re
 | `my-work` | command | low | 5 | `tests/context-resolution/` (7) | `tests/core-prompts/test_core_prompts.py` | — |
 | `update-context` | command | high | — | none | `tests/context-writes/test_context_writes.py` | G5 |
 | `workitem-write` | skill | high | 4 | `tests/workitem-write/` (1) | `tests/board-path/test_one_path.py` | — |
+| `office-ingest` | skill | high | 6 | `tests/process-transcript/` (4) | none | G1 |
 | `board-target` | skill | high | 4, 5 | `tests/context-resolution/` (7) | `tests/board-path/test_one_path.py` | — |
 | `using-awow` | skill | low | — | none | `tests/core-prompts/test_core_prompts.py` | — |
 | `knowledge-source-routing` | skill | low | — | none | none | G8 |
@@ -58,7 +59,7 @@ Risk is `high` (writes to a board, changes files or deletes), `low` (reads or re
 
 | Name | Kind | Risk | Journey | Eval suite | Static tests | Gap |
 | --- | --- | --- | --- | --- | --- | --- |
-| `process-transcript` | command | high | 6 | `tests/process-transcript/` (2) | none | G1 |
+| `process-transcript` | command | high | 6 | `tests/process-transcript/` (4) | none | G1 |
 | `team-workshop` | command | high | — | none | `tests/setup-contract/test_setup_contract.py` | G6 |
 | `board-lifecycle` | command | high | — | `tests/board-lifecycle/` (1) | none | G1 |
 | `daily-digest` | command | low | — | `tests/daily-digest/` (5) | none | G1 |

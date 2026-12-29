@@ -196,6 +196,7 @@ WORKFLOWS_TOOL_PATHS: list[str] = [
 # make the flat-name harnesses' first-one-wins de-duplication harmless.
 # Keep it short: every entry is a skill listed twice for anyone running both.
 WORKFLOWS_SHARED_SKILLS = (
+    "office-ingest",
     "board-target",                # every board read or write starts here
     "knowledge-source-routing",
     "workitem-write",

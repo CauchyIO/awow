@@ -38,7 +38,7 @@ Confirm against the github-mcp-server repo README.
 ### Verify
 
 1. Resolve the repo the board URL names (`gh repo view <owner/repo>` or the MCP's repository lookup) to verify read access *and identity* — a server that answers but cannot see the repo is wired to the wrong account or host.
-2. A no-op write on a scratch issue (set a label that's already set) to verify write access.
+2. Establish write access **without writing** — a no-op write still bumps the updated time, adds a history entry, and can notify the team. Read the repository's `permissions` for the authenticated user through the MCP's repository lookup: `push` or `triage` proves Issues write (`write-verified`); neither is `write-denied`. No permissions in the response: `write-unverified`, settled by the first approved real write.
 3. Record the verification status in `context/tooling/board.md`.
 
 ## Option 2 — `gh` CLI (lighter; reuse existing GitHub auth)
@@ -69,10 +69,10 @@ Scopes covered: `repo` (Issues + PRs), `project` (Projects v2), `read:org` (team
 
 1. `gh repo view <owner>/<repo>` — read access.
 2. `gh project list --owner <owner>` — Projects v2 read access.
-3. A no-op write on a scratch issue (`gh issue edit <num> --add-label <existing-label>`) — write access.
+3. `gh api repos/<owner>/<repo> --jq .permissions` — write access, proven without writing: `push` or `triage` true is `write-verified`, neither is `write-denied`. Never edit an issue to find out — a no-op edit still bumps its updated time and can notify the team.
 4. Record `surface: gh-cli` in `context/tooling/board.md`.
 
-### When the wizard picks this option
+### When `/setup-awow` picks this option
 
 If the user expresses friction at the MCP install step ("I don't want another PAT" / "I'm not on Copilot licence" / "I'd prefer not to install another local service"), offer the `gh` CLI surface as the alternative. Record the choice as `surface: gh-cli` in `board.md`; downstream commands check this and use `gh` calls instead of MCP tool invocations.
 

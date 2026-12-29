@@ -6,6 +6,7 @@ prerequisites:
 removes_pain: "the vision-never-becomes-measurable-goals problem"
 when-to-use: "Turning a shared vision into a small set of measurable goals: name the strategic bets, refine each into committed and aspirational KRs with baselines and dated targets, and land the OKR set as a draft."
 when-not-to-use: "Grading existing KRs against board movement — that is /okr-cascade's Review stage. Working one locked bet in a live board session — that is the bet-refinement-coach skill. Decomposing a locked design into work items — /solution-design-flow. Sequencing a single project — /project-plan."
+channel: workflows
 ---
 
 # /strategy-flow — drive a strategy-formation session
@@ -33,7 +34,7 @@ Phase 2 ─ Refine into KRs + land draft    ──→ GATE 2 (confirm OKR set)
 Read the repo before you say anything.
 
 - Locate and read the team's mission and vision in `{ANCHOR}/context/team/`, and everything under `{ANCHOR}/context/quarterly/`.
-- Read `{ANCHOR}/context/tooling/board.md` for the board pointer and read surface, then read the live board: active projects and current engagements.
+- Settle the board with the `board-target` skill, read `{ANCHOR}/context/tooling/board.md` for the board pointer and read surface, then read the live board: active projects and current engagements.
 - Load the `department-coach` skill — it is the battery you will run in Phase 2 and carries the objective-level tests Phase 2's per-bet requirements come from. If the team keeps its own strategy framework doc in `{ANCHOR}/context/`, read it and follow its vocabulary where it is stricter.
 
 Open with a one-screen summary: "Here is the strategy I can already infer from the repo and board." Do not ask the human to start from a blank page. If `$ARGUMENTS` carries draft bets, reconcile them against what you inferred and show the merged starting set.

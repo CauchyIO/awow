@@ -35,7 +35,7 @@ opencode builds a command's placeholder list **from the template body**, matchin
 
 opencode plugins are JS hook modules; **no manifest field can register skills or commands**, so the Codex `"skills"` and Pi `pi.skills` approaches have no equivalent. Registration happens at runtime instead:
 
-- `dist/.opencode/plugins/awow.js` is emitted by `gather.py`. Its `config` hook appends the payload's `agent-skills/` to `config.skills.paths`; its `experimental.chat.messages.transform` hook injects the `using-awow` reflex plus an opencode tool mapping into the first user message.
+- `dist/opencode/awow/.opencode/plugins/awow.js` is emitted by `gather.py`, and the `package.json` at the `dist/` root names it as `main`. Its `config` hook appends the payload's `agent-skills/` to `config.skills.paths`; its `experimental.chat.messages.transform` hook injects the `using-awow` reflex plus an opencode tool mapping into the first user message.
 - The bootstrap is what makes a *global* install useful: it lands in repos with no repo-root `AGENTS.md`, where nothing would otherwise tell the agent awow exists. A missing bootstrap fails loud, in the injected context and on stderr.
 - `dist/package.json` is shared with Pi. opencode reads `main` and requires `type: "module"`; Pi reads `pi.skills`. The keys are disjoint, and one package.json at the payload root is the only option since both harnesses expect it there.
 
@@ -43,12 +43,8 @@ Install path: `opencode plugin awow@git+<awow-dist repo>`. `tools/sync-dist.sh` 
 
 ## Known limitation
 
-`.agents/skills/agent-directive-voice.md` and `.agents/skills/user-story-template.md` are flat files, not directories. opencode's native `.agents/` discovery globs `skills/*/SKILL.md`, so in the awow repo it finds these two only through the plugin's `agent-skills/` registration, which renders every skill as `<name>/SKILL.md`. Without the plugin installed those two are invisible; the directory-shaped skills resolve natively.
+`.agents/skills/agent-directive-voice.md` is a flat file, not a directory. opencode's native `.agents/` discovery globs `skills/*/SKILL.md`, so in the awow repo it is found only through the plugin's `agent-skills/` registration, which renders every skill as `<name>/SKILL.md`. Without the plugin installed it is invisible; the directory-shaped skills resolve natively.
 
 ## Status
 
 Shipping under AWO-48: the `dist/` plugin module, `/setup-awow` detection, and wiring plus live regression tests under `tests/harness/opencode/`. The in-repo `.opencode/commands/` surface was retired under AWO-257.
-
-## Reference
-
-- Design: [`2026-07-28-opencode-harness-design.md`](../../../docs/superpowers/specs/2026-07-28-opencode-harness-design.md)

@@ -13,7 +13,7 @@ are what a team edits.
 | `inbox` | `context/kb-inbox/` | Committed staging for durable-knowledge candidates awaiting promotion (`README.md`, `_synthesis-log.md`, and the candidate files). |
 
 To relocate either, change its path in the table above **and move the folder to match**.
-`/setup-awow` Step 6 offers to set these. Everything that reads or writes the KB resolves
+Edit the two paths here to relocate the folders (and `git mv` them to match). Everything that reads or writes the KB resolves
 the location from this file.
 
 ## Resolution rule (for agents)

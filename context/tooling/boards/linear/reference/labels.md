@@ -35,12 +35,12 @@ Three label prefixes carry semantics. Everything else is optional decoration the
 ```
 ## Label taxonomy
 
-Prefix scheme: type:* / area:* / status:* (per `context/team/conventions/REQUIRED/labels.md`).
+Prefix scheme: <the prefixes observed, e.g. type:* / area:*> (per `context/team/conventions/REQUIRED/labels.md`).
 
 In use today:
 - type:* — <list>
 - area:* — <list>
-- status:* — <list>
+- status:* — <list; leave the line out when the board has none>
 - non-prefixed (kept for legacy): <list, if any>
 
 Workspace-scoped vs. team-scoped: <e.g. area:* is workspace; type:* and status:* are team>.

@@ -81,8 +81,7 @@ anchored:
 ```
 
 `anchored:` adds governance metadata only; the rest of the record keeps its routing meaning, so
-an anchored repo is also an ordinary routable read-only source (`spoke:` is the pre-rename key
-for the same block and stays readable). Records without `anchored:` are plain external sources.
+an anchored repo is also an ordinary routable read-only source. Records without `anchored:` are plain external sources.
 Never put a clone path in an anchored-repo record — the machine-local link lives in that repo's
 gitignored `.awow/anchor.json`, written at registration by `/setup-awow`.
 

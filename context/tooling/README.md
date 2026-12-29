@@ -1,10 +1,10 @@
 # Tooling
 
-The team's actual tooling choices live in `board.md` (produced by `/setup-awow` Step 1). The reference files under `boards/<tool>/reference/` and `harnesses/` describe what each tool brings to the agentic operating model; the wizard reads them at setup time and writes the team's resolved choices into `board.md`.
+The team's actual tooling choices live in `board.md` (written by `/setup-awow`). The reference files under `boards/<tool>/reference/` and `harnesses/` describe what each tool brings to the agentic operating model; the wizard reads them at setup time and writes the team's resolved choices into `board.md`.
 
 ## Files
 
-- `board.md` — the team's actual board spec (single source of truth). Filled by `/setup-awow` Step 1.
+- `board.md` — the team's actual board spec (single source of truth). Written by `/setup-awow` from the live board.
 - `knowledge-base.md` — where the durable KB (`kb_root`) and its staging `inbox` live. Ships with defaults (`context/knowledge-base/`, `context/kb-inbox/`); a team can relocate them here. Read by the KB contracts and commands. Set via `/setup-awow` Step 6.
 - `design-system.md` — pointer to the team's design system (presence + location). Ships as `mode: absent`; filled by `/design-system`. Read by every command that produces a styled artifact, and names the Word reference doc when one is registered.
 - `boards/linear/` — Linear reference (full)

@@ -4,9 +4,10 @@ autofire: true
 phase: standardise
 argument-hint: "[path to a written or voice account, e.g. checkins/<user>/YYYY-MM-DD.md] (optional — omit to capture live or to reconstruct from board + code)"
 prerequisites:
-  - "Step 0 of /setup-awow complete (the agent can read and write the board)"
+  - "A board connected (/setup-awow) — the agent can read and write the board"
   - "Optional: an account of the day in any form — written note, voice memo, or none. The command also runs from board + code activity alone."
 removes_pain: "the I-did-the-work-but-the-board-doesn't-show-it problem"
+channel: workflows
 ---
 
 # /daily-checkin — capture your day, map it to the board, execute approved updates

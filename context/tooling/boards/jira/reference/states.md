@@ -33,5 +33,7 @@ Jira workflow scheme: <Scrum default | Kanban default | custom name>.
 | Blocked | <state OR label> | Agent flags |
 | Done | <…> | Agent (on merge) |
 
+**Owner of transition is the approval rule.** A move this table assigns to the agent is authorised by the team in advance: the agent makes it without an approval prompt and reports it in one line (`workitem-write` step 4). A move it assigns to a human, or does not list, goes through the approval gate — as does every create and every body edit.
+
 Divergence from reference: <none | list>.
 ```

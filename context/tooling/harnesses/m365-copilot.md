@@ -26,7 +26,7 @@ uv run python tools/gather.py                  # the default build includes the 
 uv run python tools/gather.py --surface m365   # only the package
 ```
 
-Emits `dist/m365/appPackage/` (manifest, declarative agent, plugin + OpenAPI specs, icons) from `.agents/` + `context/`, the same generated-payload contract as `dist/`. Never hand-edit files under `dist/m365/` — they're overwritten on the next run. The plan sees every file git would commit, staged or not; only ignored files are left out.
+Emits `dist/m365/awow/appPackage/` (manifest, declarative agent, plugin + OpenAPI specs, icons) from `.agents/` + `context/`, the same generated-payload contract as `dist/`. Never hand-edit files under `dist/m365/awow/` — they're overwritten on the next run. The plan sees every file git would commit, staged or not; only ignored files are left out.
 
 Drift guard:
 
@@ -41,7 +41,7 @@ The default check covers the package, so CI and a pre-commit run catch a stale o
 Teams needs a zip whose root contains `manifest.json` directly — not nested inside a folder:
 
 ```bash
-cd dist/m365/appPackage && zip -r ../awow-m365.zip .
+cd dist/m365/awow/appPackage && zip -r ../awow-m365.zip .
 ```
 
 ## Sideloading (pilot)

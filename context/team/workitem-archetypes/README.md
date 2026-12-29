@@ -1,6 +1,6 @@
 # Team workitem archetypes
 
-This folder is where the team extends the archetype registry. awow ships a small set of generic handlers covering the universal work shapes (`feature`, `bugfix`, `refactor`, `spike`, `incident`); `/process-workitem` reads this folder **over** that shipped set — a file named after a shipped handler replaces it, a new name registers a new archetype.
+This folder is where the team extends the archetype registry. awow ships a small set of generic handlers covering the universal work shapes (`feature`, `bugfix`, `refactor`, `spike`, `incident`, `doc`); `/process-workitem` reads this folder **over** that shipped set — a file named after a shipped handler replaces it, a new name registers a new archetype.
 
 Keep it sparse. The shipped handlers already carry the universal discipline; add a file only when a kind of work recurs here with rules of its own, or when a shipped handler's rules need adjusting for this team.
 

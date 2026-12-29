@@ -7,6 +7,7 @@ prerequisites:
 removes_pain: "the board's project list decaying into an unreadable mix of live work and dead containers nobody dares close"
 when-to-use: "Governing the project containers themselves: declaring shapes and horizons, running the recurring sweep, producing the exception plan, or preparing the sign-off ledger for adopting the mechanism on a lived-in board."
 when-not-to-use: "Grading KRs against board movement — /okr-cascade Review. Your personal plate — /my-work. What shipped — /daily-digest. Sequencing one project's work — /project-plan."
+channel: workflows
 ---
 
 # /board-lifecycle — govern the project layer

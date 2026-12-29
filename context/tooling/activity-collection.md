@@ -25,7 +25,7 @@ logic here.
 | Private-team exclusion | the private-team rule in `context/team/conventions/REQUIRED/labels.md` | What must never reach a shared output (applied here, once). |
 
 If `context/tooling/board.md` does not exist, collection cannot run — stop and tell
-the user to run `/setup-awow` Step 1 first.
+the user to run `/setup-awow <board-url>` first.
 
 ---
 

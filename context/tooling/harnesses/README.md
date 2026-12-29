@@ -2,20 +2,22 @@
 
 Reference instructions per agent harness. One file per supported harness.
 
-`/setup-awow` Step 1a detects which harness the user is on and loads the matching reference. The real signal is which harness the model is running inside; corroborating on-disk signals are `.claude/`, `.github/`, a repo-root `AGENTS.md` with `.codex-plugin/` (Codex), `.pi/` (Pi), and `.opencode/` or `opencode.json` (opencode).
+`/setup-awow` detects which harness the user is on and loads the matching reference. The real signal is which harness the model is running inside; corroborating on-disk signals are `.claude/`, `.github/`, a repo-root `AGENTS.md` with `.codex-plugin/` (Codex), `.pi/` (Pi), and `.opencode/` or `opencode.json` (opencode).
 
 ## Supported harnesses
 
-| File | Harness | Delivery |
-|---|---|---|
-| `claude-code.md` | Claude Code | plugin (`dist/`, served by the awow repo's marketplace manifest) |
-| `copilot.md` | GitHub Copilot | Copilot plugin (`dist/.github/plugin/`) |
-| `codex.md` | Codex | repo-root `AGENTS.md` + `.codex-plugin/` plugin manifest |
-| `pi.md` | Pi | repo-root `AGENTS.md` + `package.json` `pi.skills` package |
-| `opencode.md` | opencode | repo-root `AGENTS.md` + native `.agents/skills/` + `package.json` `main` plugin |
-| `m365-copilot.md` | Microsoft 365 Copilot (pilot / experimental) | declarative agent via `gather.py --surface m365` |
+Six, decided for 1.0.0 (CAU-1627). Every harness installs the same built payload; the source is `.agents/`, rendered once per harness by `tools/gather.py` into `dist/<harness>/<plugin>/`. "Supported" promises three things per row: the install route works, the optional `awow-workflows` bundle can be added beside core, and the behaviour has been exercised. The last column is the truth today, not the aim; CAU-1648 moves it.
 
-Every harness installs the same built payload. Claude Code and GitHub Copilot install from the awow repo, whose marketplace manifest serves `dist/`; Codex, Pi and opencode install from `CauchyIO/awow-dist`, where `tools/sync-dist.sh` publishes that directory. Codex and Pi are added per [`pi-codex-harness-support.md`](../../../proposals/pi-codex-harness-support.md), reconciled into hub-and-spoke WI-5: both read the repo-root `AGENTS.md` for zero-install steering, and reach awow's commands as skills through the payload — Codex via `.codex-plugin/plugin.json`, Pi via `package.json` `pi.skills`. `tools/gather.py` renders `.agents/` into the payload once per harness; nothing is mirrored into a repo's own harness folders. `m365-copilot.md` is a pilot: it targets non-technical users with no repo, via a declarative agent `gather.py --surface m365` emits — see that file for scope and current limits.
+| Harness | Reference | Install core | Workflows bundle | Tested for 1.0.0 |
+|---|---|---|---|---|
+| Claude Code | `claude-code.md` | `/plugin marketplace add CauchyIO/awow`, `/plugin install awow@awow` | second plugin, `awow-workflows@awow` | yes — dry runs and the eval suites |
+| GitHub Copilot CLI | `copilot.md` | `copilot plugin marketplace add CauchyIO/awow`, `copilot plugin install awow@awow` | second plugin, `awow-workflows@awow` | install route from the vendor's docs; not yet run |
+| Codex | `codex.md` | `codex plugin marketplace add https://github.com/CauchyIO/awow-dist`, `codex plugin add awow@awow` | second plugin, `awow-workflows@awow` | install route from the vendor's docs; not yet run |
+| Pi | `pi.md` | `pi install git:github.com/CauchyIO/awow-dist` | included — one package carries core and the bundle | install route from the vendor's docs; not yet run |
+| opencode | `opencode.md` | `opencode plugin awow@git+https://github.com/CauchyIO/awow-dist.git` | included — one package carries core and the bundle | install route from the vendor's docs; not yet run |
+| Microsoft 365 Copilot | `m365-copilot.md` | a declarative agent from `gather.py --surface m365`, sideloaded | not applicable — no repo, no commands; the agent reads awow's context | pilot: built and budget-checked in CI; not yet run against a tenant |
+
+Claude Code and GitHub Copilot install from the awow repo, whose marketplace manifests serve `dist/claude/` and `dist/copilot/`; Codex, Pi and opencode install from `CauchyIO/awow-dist`, where `tools/sync-dist.sh` publishes the built payloads. Codex, Pi and opencode also read the repo-root `AGENTS.md` natively, so a repo carrying one steers them with no install; the commands reach them as skills through the payload. Pi and opencode install a whole repository as one package and cannot add a plugin from a subfolder, which is why their package carries core and the bundle together. Nothing is mirrored into a repo's own harness folders. `m365-copilot.md` is a pilot: it targets non-technical users with no repo — see that file for scope and limits.
 
 ## Why multiple
 

@@ -8,6 +8,72 @@ that same PR. When the PR lands on `main`, the release workflow publishes the
 section as the body of the GitHub release and tags the commit. Releases before
 v0.9.2 were not tagged individually; `git log` is their record.
 
+## v1.2.0
+
+A small release that lets each repo keep conventions of its own on top of the team's.
+
+### Conventions
+- **Feature** A repo can keep its own conventions at `context/team/conventions/`, in the same `REQUIRED/` and `OPTIONAL/` layout as the anchor. The agent reads the anchor's file, then the repo's, and the repo's rule wins where they conflict; `replaces: true` replaces the anchor's file whole, and `REQUIRED/board-linkage.md` is add-only. A repo without its own conventions behaves exactly as before. (#102)
+
+### Commands
+- **Enhancement** `/update-context` can land a rule in the repo instead of the anchor when you scope it to the repo ("in this repo we…"), and `N → repo` / `N → team` move a candidate between the two at the gate. (#102)
+- **Enhancement** `/setup-awow --check` names each `REQUIRED/` convention the repo overrides, and flags a repo `board-linkage.md` that changes or drops an anchor rule. (#102)
+
+## v1.1.0
+
+A small release that tightens how awow hands work over, on the board and in pull requests.
+
+### Commands
+- **Enhancement** `/process-workitem` opens the pull request as a draft and reminds you to review it, mark it ready and add a reviewer. (#93)
+- **Enhancement** The move to In Review can belong to the board's integration. `/process-workitem` words its hand-off from `board.md` and leaves a move the board makes itself alone. (#95)
+
+### Board
+- **Enhancement** Assignment is consent: an item is assigned only when that person asked, or approved a plan that says so. Deferring an item moves it back to its open state and unassigns it. (#94)
+
+### Conventions
+- **Feature** A new optional convention makes the reviewer who approves a pull request the one who merges it. Teams can opt out. (#96)
+
+### Docs
+- **Fix** Stale doc links and the tool and skill indexes are corrected, and CI now fails on a broken relative Markdown link. (#97)
+- **Fix** Argument hints containing `|` no longer break the README's command table. (#98)
+- **Fix** Placeholders such as `<Name>` are wrapped in backticks so GitHub renders them. (#99)
+
+## v1.0.0
+
+The first public release. awow now ships as two plugins: **awow**, a small core of five commands, and **awow-workflows**, an optional preview bundle with everything else.
+
+### Breaking changes
+- **API** The core is five commands: `/setup-awow`, `/my-work`, `/process-workitem`, `/update-context` and the new `/awow-help`. Seventeen commands moved to the optional `awow-workflows` plugin. (#7, #22)
+- **API** `/migrate-to-plugin` and its lockfile are gone, and so are the old hub names (`hub:`, `awow: spoke`, `$AWOW_HUB`, `.awow/hub.json`, `{HUB}`). Only the anchor forms are read. (#19)
+- **API** `/setup-awow` is now a small configuration command. `--check` reports without writing, and board access is checked without a probe write. (#10, #16)
+- **Enhancement** The standalone lifecycle and story skills are retired. Board reads and writes follow one path. (#8, #21)
+
+### Commands
+- **Feature** `/awow-help` says what awow can do in this repo and what to run next. (#22)
+- **Enhancement** `/process-workitem` does as much as you ask: explain, refine, plan or implement. (#12)
+- **Enhancement** The core commands were polished across three dry runs, on Claude Code, Codex and a clean VM. (#25, #41, #42, #43)
+- **Enhancement** A fresh install leads straight to a useful command, and a configured install is no longer nudged to run `/setup-awow`. (#9, #26)
+- **Enhancement** The command catalog is generated from each command's frontmatter. (#20)
+
+### Harnesses and distribution
+- **Enhancement** The build is `dist/<harness>/<plugin>/`, and the workflows bundle ships for every harness. (#5, #6)
+- **Enhancement** The six supported harnesses are named, with what "supported" promises. (#27)
+
+### Docs
+- **Enhancement** One setup page, and a README a stranger can follow. (#29)
+
+### Testing
+- **Enhancement** Eval suites for `/setup-awow`, `/process-workitem`, the `workitem-write` skill and context resolution, run as a set with `/test-awow core`. Every command is mapped to its evidence in `tests/EVIDENCE.md`. (#15, #28, #33)
+
+### Known gaps
+- **Tested to the bar:** on Claude Code, journeys 1–5 (install, connect a board, take a work item to a PR, create or update a board item, and work in an anchored repo) each passed three graded eval runs.
+- **The workflows plugin is a preview.** Its journey (meeting notes → board items) has a suite, but no graded run is on record. `/board-lifecycle` and `/daily-digest` are in the same position. Seven more workflows commands that write to a board or files have no eval suite: `/project-plan`, `/daily-checkin`, `/solution-design-flow`, `/process-retro`, `/strategy-flow`, `/okr-cascade` and `/team-workshop`.
+- **`/update-context` has no eval suite.** It writes team rules only after approval, but that flow has not been graded.
+- **Other harnesses are untested.** Codex, Copilot, Pi, opencode and the M365 surface are built from their docs. Only Claude Code was install-tested.
+- **`knowledge-source-routing` has no test.** Low risk: it only reads external sources.
+- **Commands that only read or report** (`/awow-help`, `/my-work`) get one worked example each, not a release-gating suite.
+- **Deferred:** `adopting-okf` and `coaching-review`.
+
 ## v0.13.0
 
 ### Migration — hub → anchor rename

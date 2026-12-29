@@ -1,11 +1,11 @@
 ---
 name: artifact-render
-description: "Use when an /artifact run reaches rendering or verification — check HTML layout with Playwright, export PDF via Chrome headless, emit Word via pandoc with the team's reference doc — or when one of those tools is missing."
+description: "Use when a document needs rendering or verification — check HTML layout with Playwright, export PDF via Chrome headless, emit Word via pandoc with the team's reference doc — or when one of those tools is missing."
 ---
 
-# artifact-render — render and verify every `/artifact` target
+# artifact-render — render and verify document outputs
 
-You own the mechanics only. `/artifact` decides content, reads the design system and works the board; you turn the agreed markdown into each target and prove it before anyone calls it done. Read `{ANCHOR}/context/tooling/design-system.md` (falling back to `${CLAUDE_PLUGIN_ROOT}/context/tooling/design-system.md`) for `templates_dir` and `word_reference`; never invent styling.
+Render the agreed markdown in each requested format and verify the result. With the optional `awow-workflows` plugin, `/artifact` handles content, the design system and the board. Read `{ANCHOR}/context/tooling/design-system.md` (falling back to `${CLAUDE_PLUGIN_ROOT}/context/tooling/design-system.md`) for `templates_dir` and `word_reference`; never invent styling.
 
 ## HTML — verify layout
 

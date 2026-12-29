@@ -5,6 +5,7 @@ argument-hint: "[who it is for, e.g. 'my morning read' or 'another agent to chal
 prerequisites:
   - "A session carrying something that would be lost: decisions taken, state changed, or findings that exist only in this context."
 removes_pain: "the next reader re-deriving what this session already knew"
+channel: workflows
 ---
 
 # /handover — carry a session across a boundary

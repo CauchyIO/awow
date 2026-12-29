@@ -29,13 +29,13 @@ Copilot reads MCP servers from `.vscode/mcp.json`. Add the Linear server entry p
 }
 ```
 
-The exact field names (`type`/`transport`, `url`/`endpoint`) and any auth fields can drift — confirm against the Linear docs page when running the wizard.
+The exact field names (`type`/`transport`, `url`/`endpoint`) and any auth fields can drift — confirm against the Linear docs page when running `/setup-awow`.
 
 ## Verify
 
 1. `mcp__linear-server__list_teams` to verify read access *and identity*: the team key from the board URL must be in the result — a server that answers with other teams is wired to the wrong workspace.
-2. A no-op write on a scratch issue (set the description to its current value) to verify write access.
-3. Record the verification status (`read-ok`, `write-ok`, `pending`) in `context/tooling/board.md`.
+2. Establish write access **without writing** — a no-op write still bumps the updated time, adds a history entry, and can notify the team. The Linear MCP offers no read that proves write permission, so with its write tools present the result is `write-unverified`: the first approved real write settles it.
+3. Record the verification status (`read-ok`; `write-verified`, `write-unverified`, or `write-denied`; `pending`) in `context/tooling/board.md`.
 
 ## Branch naming
 

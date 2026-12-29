@@ -59,12 +59,12 @@ from pathlib import Path
 #   <repo>/.agents/skills/awow-usage-coach/scripts/ -> parents[4] is <repo>
 # Both put the reader at <root>/tools/mlflow_reader.py.
 #
-# The plugin's own root is tried FIRST, deliberately. A marketplace install puts
-# the payload at <clone>/dist-telemetry/, so parents[4] is the awow clone — which
-# also carries tools/mlflow_reader.py. Trying that first makes an installed
-# plugin load its dependency from outside its own payload whenever it happens to
-# sit inside a checkout. The two copies are identical today, which is precisely
-# why the wrong order would go unnoticed until they diverge.
+# The plugin's own root is tried FIRST, deliberately: an installed plugin must
+# load its dependency from inside its own payload, never from a checkout it
+# happens to sit in. (Before the dist/<harness>/<plugin>/ layout the payload sat
+# at <clone>/dist-telemetry/, which made parents[4] the awow clone — a second,
+# identical tools/mlflow_reader.py that the wrong order would have picked up
+# unnoticed. The order stays, so the hazard cannot come back with a relayout.)
 #
 # If neither holds, fail loudly naming every path tried — a missing reader means
 # the trace format is unknown, and guessing it is worse than stopping.

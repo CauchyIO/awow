@@ -15,7 +15,7 @@ or choices needed to configure awow.
   unresolved disagreement.
 - Compare recurring meetings with the generic archetypes and retain only
   meaningful team differences; fully describe genuinely custom meetings.
-- Route the segment to `/setup-awow` for proposal-first synthesis.
+- Route the segment to `/team-workshop` for proposal-first synthesis; technical wiring alone goes to `/setup-awow`.
 
 ## Missing topics worth noting
 

@@ -10,7 +10,7 @@ Board URL hostname is `linear.app`. Example:
 
 ## Reference files
 
-The reference is split per concern, so the wizard can surface one section at a time and the team can override or skip each independently.
+The reference is split per concern, one file per `board.md` section.
 
 | File | Covers |
 |---|---|
@@ -23,7 +23,7 @@ The reference is split per concern, so the wizard can surface one section at a t
 | [`reference/cycles.md`](reference/cycles.md) | Cycles convention; cycle-time as SLE. |
 | [`reference/mcp.md`](reference/mcp.md) | MCP install for Claude Code and Copilot; verify checklist; branch naming. |
 
-`/setup-awow` Step 1 reads each file when it walks the team through the corresponding section.
+`/setup-awow` reads each file for the shape of the corresponding `board.md` section.
 
 ## Tips for adopting teams
 

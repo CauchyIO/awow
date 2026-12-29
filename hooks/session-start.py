@@ -4,24 +4,20 @@
 Injects the `using-awow` operating reflex into every session, tiered by what
 the current repo actually is:
 
-  vendored install      -> full reflex (plus engine nudge when no build engine)
+  vendored install      -> full reflex
   connected anchored repo -> reflex + resolved {ANCHOR} pointer
   unmapped anchored repo  -> reflex + one-time map-the-anchor prompt
   drifted anchored repo   -> reflex + update-the-link prompt (loud stop headless)
-  plain repo            -> reflex + one-time /setup-awow nudge
+  plain repo            -> reflex + first-run pointer (asks nothing)
 
-The anchor forms (anchor:, $AWOW_ANCHOR, .awow/anchor.json) are preferred; the
-pre-rename spoke forms (hub:, $AWOW_HUB, .awow/hub.json) are silently
-dual-accepted on every read. New writes the messages instruct always use the
-anchor forms.
+An anchored repo names its anchor with `anchor:` in root AGENTS.md; the local
+checkout comes from $AWOW_ANCHOR, else the gitignored .awow/anchor.json.
 
-Invoked through the `session-start` bash shim (same pattern as
-lifecycle-seam-check); run-hook.cmd bridges Windows to that shim. Decision
-logic lives in small pure functions; user-facing message text lives in the
-constants below — keep the two apart.
+Invoked through the `session-start` bash shim; run-hook.cmd bridges Windows to
+that shim. Decision logic lives in small pure functions; user-facing message
+text lives in the constants below — keep the two apart.
 """
 
-import glob
 import json
 import os
 import subprocess
@@ -73,24 +69,13 @@ ANCHORED_DRIFTED = (
     "run, stop loudly instead.</important-reminder>"
 )
 
-SETUP_NUDGE = (
-    "<important-reminder>This repo has the awow plugin enabled but has not "
-    "adopted awow yet (no .agents/AGENTS.md). IN YOUR FIRST REPLY, offer once "
-    "to run /setup-awow to bring the board-linked way of working into this repo "
-    "— standalone, or anchored to an existing team's anchor. If the user "
-    "declines, create an empty file at .awow/no-setup-prompt so this nudge "
-    "stops, and do not ask again this session.</important-reminder>"
-)
-
-ENGINE_NUDGE = (
-    "<important-reminder>This awow repo has no inner-loop build engine "
-    "installed. superpowers is the recommended optional engine for the build "
-    "step (TDD-gated build then review), and the board-aware-development seam "
-    "lights up when it is present. IN YOUR FIRST REPLY, mention once that it is "
-    "available and can be added via /setup-awow (Step 8 — surface the extras); "
-    "awow runs on its baseline without it, so keep it light. If the user is not "
-    "interested, create an empty file at .awow/no-engine-prompt so this stops, "
-    "and do not raise it again this session.</important-reminder>"
+FIRST_RUN_POINTER = (
+    "<important-reminder>awow is installed, but this repo has no board "
+    "configuration yet (no context/tooling/board.md). Every awow command works "
+    "as it is: the first one that needs the board asks for it once and offers "
+    "/setup-awow to make the answer durable. Do what the user asked; do not put "
+    "setup in front of it, and do not offer setup unprompted. /awow-help lists "
+    "what is available here.</important-reminder>"
 )
 
 VENDORED_DRIFT_MAINTAINER = (
@@ -98,18 +83,9 @@ VENDORED_DRIFT_MAINTAINER = (
     "{repo_stamp} but the installed plugin payload is {installed_stamp}. "
     "Machinery reads follow this checkout ({{ANCHOR}}-first), so this session "
     "runs the checkout's vintage — if that is unexpected, rebuild and run the "
-    "branch payload (python tools/gather.py && claude --plugin-dir dist) or "
+    "branch payload (python tools/gather.py && claude --plugin-dir dist/claude/awow) or "
     "re-sync the installed plugin.</important-reminder>"
 )
-
-VENDORED_DRIFT_ADOPTER = (
-    "<important-reminder>awow drift: this repo vendored awow {vendored} but "
-    "the installed plugin payload is {installed}. Vendored files win "
-    "({{ANCHOR}}-first), so this session runs the {vendored} vintage. Run "
-    "/migrate-to-plugin to de-vendor and pick up the installed "
-    "payload.</important-reminder>"
-)
-
 
 def read_bootstrap(plugin_root):
     """The using-awow reflex body. Payload path first: a plugin install ships
@@ -159,14 +135,9 @@ def normalize_remote(url):
 
 
 def anchor_link_file(repo_dir):
-    """The machine-local link file: .awow/anchor.json, else the pre-rename
-    .awow/hub.json. An anchor.json that exists always wins — even an
-    unreadable one is the explicit signal (logged, treated as unmapped by the
-    reader below), never silently skipped for the legacy file."""
-    preferred = os.path.join(repo_dir, ".awow", "anchor.json")
-    if os.path.exists(preferred):
-        return preferred
-    return os.path.join(repo_dir, ".awow", "hub.json")
+    """The machine-local link file, .awow/anchor.json. An unreadable one is
+    the explicit signal (logged, treated as unmapped by the reader below)."""
+    return os.path.join(repo_dir, ".awow", "anchor.json")
 
 
 def read_anchor_link(link_file):
@@ -202,18 +173,15 @@ def anchored_context(repo_dir):
     """Tier message for an anchored repo, or None when this repo is not one.
 
     An anchored repo commits its identity in root AGENTS.md frontmatter
-    (awow: anchored / anchor: <git remote URL> / project: <name>); the
-    pre-rename spoke forms (awow: spoke / hub:) are dual-accepted, silently.
-    Detection keys on the `anchor:` (else `hub:`) key, never on file presence
-    — many repos carry a plain AGENTS.md that has nothing to do with awow.
-    The anchor's local path is machine-local state, resolved once at
-    registration and read from the gitignored .awow/anchor.json, else the
-    pre-rename .awow/hub.json ($AWOW_ANCHOR overrides, else $AWOW_HUB)."""
+    (awow: anchored / anchor: <git remote URL> / project: <name>). Detection
+    keys on the `anchor:` key, never on file presence — many repos carry a
+    plain AGENTS.md that has nothing to do with awow. The anchor's local path
+    is machine-local state, resolved once at registration and read from the
+    gitignored .awow/anchor.json ($AWOW_ANCHOR overrides)."""
     if os.path.isfile(os.path.join(repo_dir, ".agents", "AGENTS.md")):
         return None
     connector = os.path.join(repo_dir, "AGENTS.md")
-    anchor = (frontmatter_value(connector, "anchor")
-              or frontmatter_value(connector, "hub"))
+    anchor = frontmatter_value(connector, "anchor")
     if not anchor:
         return None
 
@@ -221,8 +189,7 @@ def anchored_context(repo_dir):
     want = normalize_remote(anchor)
 
     recorded_remote = ""
-    candidate = (os.environ.get("AWOW_ANCHOR", "")
-                 or os.environ.get("AWOW_HUB", ""))
+    candidate = os.environ.get("AWOW_ANCHOR", "")
     if not candidate:
         recorded_remote, candidate = read_anchor_link(anchor_link_file(repo_dir))
     if not candidate:
@@ -282,70 +249,39 @@ def maintainer_checkout(repo_dir):
     return data is not None and data.get("name") == "awow"
 
 
-def lock_version(repo_dir):
-    """awow_version from tools/awow.lock.json — the vintage a legacy vendored
-    install recorded at setup; "" when absent or unreadable."""
-    data = read_json_file(os.path.join(repo_dir, "tools", "awow.lock.json"))
-    if data is None:
-        return ""
-    return str(data.get("awow_version", ""))
-
-
-def semver_tuple(version):
-    """Comparable tuple, or None for anything that is not digits-and-dots —
-    an unparseable vintage must stay silent, never misreport drift."""
-    try:
-        return tuple(int(part) for part in version.split("."))
-    except ValueError:
-        return None
-
-
 def vendored_drift_context(plugin_root, repo_dir):
-    """Tier message when a vendored install's machinery vintage differs from
-    the installed payload; None when aligned or undecidable (CAU-1338).
-
-    Maintainer checkout first. Its payload-to-payload compare must win over
-    the lockfile branch: the maintainer repo also carries a stale legacy
-    awow.lock.json, and routing it there would prescribe /migrate-to-plugin
-    to the repo that builds the plugin. A maintainer checkout with no dist/
-    stamp at all predates stamping and is behind every stamped payload by
-    definition — the recorded incident shape. The maintainer compare fires in
-    both directions (a stale plugin cache is as silent as a stale branch);
-    the adopter compare only when the vendored vintage is strictly older —
-    a vendored tree ahead of the payload is the deliberate-edit case the
-    {ANCHOR}-first rule exists to protect."""
+    """Tier message when the awow maintainer checkout's dist/ stamp differs
+    from the installed payload; None when aligned, undecidable, or when this
+    is not the maintainer repo (CAU-1338). A checkout with no dist/ stamp at
+    all predates stamping and is behind every stamped payload by definition.
+    The compare fires in both directions: a stale plugin cache is as silent
+    as a stale branch."""
     installed = read_stamp(plugin_root)
-    if installed is None:
+    if installed is None or not maintainer_checkout(repo_dir):
         return None
-    if maintainer_checkout(repo_dir):
-        local = read_stamp(os.path.join(repo_dir, "dist"))
-        if local is None:
-            return VENDORED_DRIFT_MAINTAINER.format(
-                repo_stamp="unstamped (predates build stamps)",
-                installed_stamp=stamp_display(installed))
-        if local != installed:
-            return VENDORED_DRIFT_MAINTAINER.format(
-                repo_stamp=stamp_display(local),
-                installed_stamp=stamp_display(installed))
-        return None
-    vendored = lock_version(repo_dir)
-    old, new = semver_tuple(vendored), semver_tuple(installed[0])
-    if old is not None and new is not None and old < new:
-        return VENDORED_DRIFT_ADOPTER.format(
-            vendored=vendored, installed=stamp_display(installed))
+    # dist/claude/awow/ since the per-harness layout (CAU-1653); dist/ is
+    # the layout before it, still what an older branch of the repo builds.
+    local = (read_stamp(os.path.join(repo_dir, "dist", "claude", "awow"))
+             or read_stamp(os.path.join(repo_dir, "dist")))
+    if local is None:
+        return VENDORED_DRIFT_MAINTAINER.format(
+            repo_stamp="unstamped (predates build stamps)",
+            installed_stamp=stamp_display(installed))
+    if local != installed:
+        return VENDORED_DRIFT_MAINTAINER.format(
+            repo_stamp=stamp_display(local),
+            installed_stamp=stamp_display(installed))
     return None
 
 
-def engine_installed(repo_dir):
-    """An inner-loop build engine (superpowers) anywhere the plugin loader
-    looks: marketplace cache, user scope, or project scope."""
-    home = os.environ.get("HOME", "")
-    patterns = (
-        os.path.join(home, ".claude", "plugins", "cache", "*", "superpowers"),
-        os.path.join(home, ".claude", "plugins", "*", "superpowers"),
-        os.path.join(repo_dir, ".claude", "plugins", "*", "superpowers"),
-    )
-    return any(os.path.isdir(p) for pat in patterns for p in glob.glob(pat))
+def board_configured(repo_dir):
+    """Whether this repo names its board: context/tooling/board.md exists.
+
+    A plugin install never has .agents/AGENTS.md — that file IS the vendored
+    tree — so "adopted" alone reads every configured plugin install as new
+    (CAU-1654). board.md is the one marker: written by /setup-awow, or on first
+    need by the first command that asked for the board."""
+    return os.path.isfile(os.path.join(repo_dir, "context", "tooling", "board.md"))
 
 
 def build_context(plugin_root, repo_dir):
@@ -355,27 +291,18 @@ def build_context(plugin_root, repo_dir):
     sections = [PREAMBLE, read_bootstrap(plugin_root)]
     if anchored is not None:
         sections.append(anchored)
-    # One-time setup nudge: only a repo that is neither vendored nor anchored,
-    # and has not opted out. A connectable anchored repo gets its tier message
-    # instead.
-    elif not adopted and not os.path.isfile(
-            os.path.join(repo_dir, ".awow", "no-setup-prompt")):
-        sections.append(SETUP_NUDGE)
-    # Vendored drift: warn when the machinery vintage this session will read
-    # ({ANCHOR}-first) differs from the installed payload (CAU-1338). Keyed on
-    # the vendored markers themselves (awow plugin manifest, legacy lockfile),
-    # not on `adopted`, so the tier is inert for every other repo and survives
-    # a re-keying of `adopted` unchanged.
+    # First-run pointer: a repo that is neither vendored nor anchored and names
+    # no board. It asks nothing, so it needs no opt-out (CAU-1645). A
+    # connectable anchored repo gets its tier message instead.
+    elif not adopted and not board_configured(repo_dir):
+        sections.append(FIRST_RUN_POINTER)
+    # Maintainer drift: warn when this checkout's dist/ stamp differs from the
+    # installed payload (CAU-1338). Keyed on the awow plugin manifest, not on
+    # `adopted`, so the tier is inert for every other repo.
     if anchored is None:
         drift = vendored_drift_context(plugin_root, repo_dir)
         if drift is not None:
             sections.append(drift)
-    # Soft-dependency nudge: an adopted repo with no build engine. Mutually
-    # exclusive with the setup nudge (adopted vs not), so the two never stack.
-    if adopted and not engine_installed(repo_dir) and not os.path.isfile(
-            os.path.join(repo_dir, ".awow", "no-engine-prompt")):
-        sections.append(ENGINE_NUDGE)
-
     return "<EXTREMELY_IMPORTANT>\n" + "\n\n".join(sections) + "\n</EXTREMELY_IMPORTANT>"
 
 

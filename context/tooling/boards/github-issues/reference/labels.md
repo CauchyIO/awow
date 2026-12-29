@@ -21,11 +21,11 @@ The repo's existing labels often pre-date the operating model (`good first issue
 ```
 ## Label taxonomy
 
-Prefix scheme: type:* / area:* / status:*.
+Prefix scheme: <the prefixes observed, e.g. type:* / area:*>.
 In use:
 - type:* — <list>
 - area:* — <list>
-- status:* — <list>
+- status:* — <list; leave the line out when the board has none>
 - legacy / GitHub default: <list — e.g. `good first issue`, `help wanted`>
 
 Divergence from reference: <none | list>.

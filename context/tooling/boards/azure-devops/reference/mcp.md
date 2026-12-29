@@ -36,7 +36,7 @@ Confirm field names and env-var binding against the Azure DevOps MCP repo README
 ## Verify
 
 1. Resolve the organisation/project from the board URL to verify read access *and identity* — a server that answers but lacks the project is wired to the wrong organisation.
-2. A no-op write on a scratch work item (set a field to its current value) to verify write access.
+2. Establish write access **without writing** — a no-op write still bumps the updated time, adds a history entry, and can notify the team. Use a permission read if the surface offers one; otherwise, with write tools present, record `write-unverified` and let the first approved real write settle it.
 3. Record the verification status in `context/tooling/board.md`.
 
 ## Branch naming

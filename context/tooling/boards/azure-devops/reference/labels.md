@@ -25,11 +25,11 @@ ADO calls them **tags** (not labels). Same three-prefix scheme as Linear:
 ```
 ## Tag taxonomy
 
-Prefix scheme: type:* / area:* / status:*.
+Prefix scheme: <the prefixes observed, e.g. type:* / area:*>.
 In use:
 - type:* — <list>
 - area:* — <list>
-- status:* — <list>
+- status:* — <list; leave the line out when the board has none>
 - non-prefixed: <list>
 
 Area Path vs. area:* tag rule: <described>.

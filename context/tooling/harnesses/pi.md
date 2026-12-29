@@ -4,7 +4,7 @@ The Pi coding agent. It reads the repo-root `AGENTS.md` and discovers `.agents/s
 
 ## When `/setup-awow` infers Pi
 
-A `.pi/` directory (Pi's per-repo config), or the user explicitly chooses Pi. `/setup-awow` Step 1a detects the `.pi/` signal.
+A `.pi/` directory (Pi's per-repo config), or the user explicitly chooses Pi. `/setup-awow` detects the `.pi/` signal.
 
 ## What it provides
 
@@ -14,7 +14,7 @@ A `.pi/` directory (Pi's per-repo config), or the user explicitly chooses Pi. `/
 
 ## How `.agents/` reaches Pi
 
-- `.agents/commands/*` and `.agents/skills/*` → the shared commands-as-skills surface rendered from the `dist/` payload (`gather.py --surface plugin`, into `dist/agent-skills/`), registered through the package's `pi.skills` paths.
+- `.agents/commands/*` and `.agents/skills/*` → the commands-as-skills surface (`gather.py --surface plugin`, into `dist/pi/awow/agent-skills/`), registered through `pi.skills` in the `package.json` at the `dist/` root — Pi installs a whole repo as one package, so that manifest has to sit at the root and point into the harness folder.
 - Instructions reach Pi through the repo-root `AGENTS.md` it reads natively — no committed extension, no injected bootstrap.
 
 The single source of truth is `.agents/`. Edits to generated surfaces are overwritten on the next `gather.py` run.
@@ -27,7 +27,7 @@ The single source of truth is `.agents/`. Edits to generated surfaces are overwr
 
 ## Status
 
-Shipping under hub-and-spoke WI-5: the `package.json` `pi` manifest, the commands-as-skills surface, and `/setup-awow` Step 1a detection. Pi needs **no** extension — it reads the repo-root `AGENTS.md` natively, so awow's instructions steer it **zero-install**; only the commands-as-skills surface needs the package (`pi install`). This corrects the earlier "Pi has no zero-install" framing: steering is zero-install, the skills surface is package-installed.
+Shipping under hub-and-spoke WI-5: the `package.json` `pi` manifest, the commands-as-skills surface, and `/setup-awow` detection. Pi needs **no** extension — it reads the repo-root `AGENTS.md` natively, so awow's instructions steer it **zero-install**; only the commands-as-skills surface needs the package (`pi install`). This corrects the earlier "Pi has no zero-install" framing: steering is zero-install, the skills surface is package-installed.
 
 ## Reference
 

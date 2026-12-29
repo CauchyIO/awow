@@ -1,6 +1,7 @@
 ---
 name: bet-refinement-coach
 description: "Use for a live board session working one strategic bet through the full refinement arc — ground in the session record → ratify numbers → red-pen bars → battery-challenge changes → decide open calls one-by-one → log every decision → handover. Also the translate round: coaching the board block-by-block through turning a locked bet into projects, issues, owners, and a working cadence. Use when the board says 'refine/lock bet X', 'translate bet X into planning', resumes an OKR session, or pastes call-transcript excerpts for live coaching. Not for initial bet formation — that is /strategy-flow; not for the department's standing quarter machinery — that is /okr-cascade."
+channel: workflows
 ---
 
 # bet-refinement-coach

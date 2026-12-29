@@ -4,10 +4,11 @@ autofire: true
 phase: spread
 argument-hint: "[path to a design artefact from /solution-design-flow, or a parent work-item ID] (optional — omit to be asked)"
 prerequisites:
-  - "Step 0 of /setup-awow complete (the agent can read and write the board)"
+  - "A board connected (/setup-awow) — the agent can read and write the board"
   - "A locked design with a decomposed work-item tree exists — produced by /solution-design-flow"
 removes_pain: "the design-never-becomes-a-sequenced-plan-with-a-stated-dependency-graph problem"
 consumes: design-artefact
+channel: workflows
 ---
 
 # /project-plan — turn a locked design into a published project plan with a stated dependency graph

@@ -10,7 +10,7 @@ so the whole flow runs real prompts against real files with no live board. Two
 further scenarios freeze the *input* end of the same command: an Office file is
 read through its `office-ingest` sidecar, never as a binary.
 Suite-wide conventions: [`../README.md`](../README.md); execution mechanics:
-[`.agents/commands/test-awow.md`](../../.agents/commands/test-awow.md).
+[`.claude/commands/test-awow.md`](../../.claude/commands/test-awow.md).
 
 ## Scenarios
 

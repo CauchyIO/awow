@@ -16,7 +16,7 @@ Presence of `.github/` directory with `copilot-instructions.md` or `AGENTS.md`, 
 
 ## How `.agents/` reaches Copilot
 
-Through the awow Copilot plugin. `tools/gather.py` builds it into `dist/.github/plugin/` — the manifest from `.github/plugin/plugin.json`, every command and skill rendered as a Copilot agent skill, and the prompts under `dist/.github/prompts/` with the `.prompt.md` suffix VS Code requires — and `copilot plugin marketplace add CauchyIO/awow` installs it. Nothing is copied into a repo's own `.github/`: an adopter's `copilot-instructions.md` or `AGENTS.md` there is the team's own file.
+Through the awow Copilot plugin. `tools/gather.py` builds it into `dist/copilot/awow/` — the manifest from `.github/plugin/plugin.json`, every command and skill rendered as a Copilot agent skill, and the prompts under `.github/prompts/` with the `.prompt.md` suffix VS Code requires — and `copilot plugin marketplace add CauchyIO/awow` installs it, through `.github/plugin/marketplace.json` (Copilot CLI checks that location before `.claude-plugin/marketplace.json`, which serves Claude Code its own folder). Nothing is copied into a repo's own `.github/`: an adopter's `copilot-instructions.md` or `AGENTS.md` there is the team's own file.
 
 The single source of truth is `.agents/`. Edits to the generated payload are overwritten on the next `gather.py` run.
 

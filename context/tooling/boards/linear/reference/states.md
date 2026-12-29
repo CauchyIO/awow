@@ -52,6 +52,8 @@ Where the Linear plan exposes workflow customisation (Standard plan or above), a
 | Blocked | <state OR `status:blocked` label> | Agent flags, human confirms |
 | Done | Done | Agent (on merge) |
 
+**Owner of transition is the approval rule.** A move this table assigns to the agent is authorised by the team in advance: the agent makes it without an approval prompt and reports it in one line (`workitem-write` step 4). A move it assigns to a human, or does not list, goes through the approval gate — as does every create and every body edit.
+
 Blocked is modelled as: <state | label>.
 Divergence from reference: <none | list>.
 ```

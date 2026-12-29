@@ -50,6 +50,7 @@ Risk is `high` (writes to a board, changes files or deletes), `low` (reads or re
 | `my-work` | command | low | 5 | `tests/context-resolution/` (7) | `tests/core-prompts/test_core_prompts.py` | — |
 | `update-context` | command | high | — | none | `tests/context-writes/test_context_writes.py` | G5 |
 | `workitem-write` | skill | high | 4 | `tests/workitem-write/` (1) | `tests/board-path/test_one_path.py` | — |
+| `artifact-render` | skill | high | — | `tests/artifact/` (3) | `tests/artifact-render/test_docx_outline.py` | Word export scenarios await grading |
 | `board-target` | skill | high | 4, 5 | `tests/context-resolution/` (7) | `tests/board-path/test_one_path.py` | — |
 | `using-awow` | skill | low | — | none | `tests/core-prompts/test_core_prompts.py` | — |
 | `knowledge-source-routing` | skill | low | — | none | none | G8 |
@@ -71,7 +72,7 @@ Risk is `high` (writes to a board, changes files or deletes), `low` (reads or re
 | `okr-cascade` | command | high | — | none | `tests/payload-commands/test_strategy_routing.py`, `tests/department/test_cascade_check.py` | G6 |
 | `kb-mine` | command | — | — | none | none | becomes `/capture-knowledge` — CAU-1659 |
 | `kb-synthesize` | command | — | — | none | none | becomes `/capture-knowledge` — CAU-1659 |
-| `artifact` | command | — | — | none | none | becomes `/create-document` — CAU-1660 |
+| `artifact` | command | — | — | `tests/artifact/` (3) | none | becomes `/create-document` — CAU-1660 |
 | `design-system` | command | — | — | none | none | folds into `/create-document` — CAU-1660 |
 | `refinement-prep` | command | — | — | none | none | leaving — CAU-1658 |
 | `setup-department` | command | — | — | none | none | leaving — CAU-1661 |

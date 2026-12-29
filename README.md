@@ -177,7 +177,7 @@ descriptions; `/awow-help` shows the same list inside a session.
 
 | Command | Use when |
 | --- | --- |
-| `/artifact` | Use when the user asks for a deck, slides, a blog post, one-pager, or report as HTML or PDF — any styled document that should follow the team's house style instead of hand-written CSS. |
+| `/artifact` | Use when the user asks for a deck, slides, a blog post, one-pager, or report as HTML, PDF or Word — any styled document that should follow the team's house style instead of hand-written CSS. |
 | `/board-lifecycle [--check] [--snapshot <path>] [--ledger]` | Use when the board's project layer needs governing — projects without owners or end conditions piling up, nobody sure which containers are alive, or a planning round that needs a trustworthy project overview first. Declares shapes and horizons, sweeps the estate, and turns expiry into a visible exception instead of silent rot or a silent auto-close. |
 | `/daily-checkin [path to a written or voice account, e.g. checkins/<user>/YYYY-MM-DD.md] (optional — omit to capture live or to reconstruct from board + code)` | Use when the user recounts their day, points at a check-in note or voice memo, or wants the board to reflect today's work — end-of-day logging, standup prep, catching untracked work. |
 | `/daily-digest [--week \| YYYY-Www \| YYYY-MM-DD] (optional — omit for today)` | Use when the user asks what the team shipped today or this week, wants a daily or weekly digest written up and raised as a PR, or says they have no idea what other people are working on. |
